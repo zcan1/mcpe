@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(circle at top, #1b2735, #090a0f);
+  color: #f0f3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 24px;
+}
+
+body.game-active {
+  padding: 0;
+}
+
+body.game-active header,
+body.game-active main,
+body.game-active footer {
+  display: none;
+}
+
+header {
+  text-align: center;
+}
+
+main {
+  max-width: 960px;
+  width: 100%;
+}
+
+#status-panel {
+  background: rgba(14, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  transition: opacity 250ms ease;
+}
+
+#status-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#launch-button {
+  appearance: none;
+  background: linear-gradient(135deg, #4c84ff, #6659ff);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-top: 16px;
+  padding: 12px 20px;
+  text-transform: uppercase;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+#launch-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#launch-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(76, 132, 255, 0.35);
+}
+
+#launch-button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+#log {
+  margin-top: 12px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  padding: 12px;
+  word-break: break-word;
+}
+
+#log .error {
+  color: #ff9e9e;
+}
+
+#game-wrapper {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  background: black;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+body.game-active #game-wrapper {
+  visibility: visible;
+  opacity: 1;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  cursor: default;
+}
+
+footer {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+footer a {
+  color: inherit;
+}
