@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReMinecraftPE Web</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="scripts/register-sw.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>ReMinecraftPE Web Edition</h1>
+      <p>Play the full ReMinecraftPE experience directly in your browser.</p>
+    </header>
+    <main>
+      <section id="status-panel">
+        <p id="status">Waiting to launch…</p>
+        <button id="launch-button" type="button">Launch Game</button>
+        <div id="log" aria-live="polite"></div>
+        <p>
+          Before launching, make sure the WebAssembly build has been copied into <code>websource/build</code> using
+          <code>prepare_web_bundle.py</code>. The browser will download the engine files on demand.
+        </p>
+        <p>
+          To force a specific input scheme append <code>?inputMode=touch</code> or <code>?inputMode=keyboard</code> to the
+          page URL.
+        </p>
+      </section>
+    </main>
+    <footer>
+      Need help? Check the repository
+      <a href="https://github.com/ReMinecraftPE/mcpe#readme" target="_blank" rel="noreferrer">README</a>
+      for asset preparation instructions.
+    </footer>
+
+    <div id="game-wrapper">
+      <canvas id="game-canvas" tabindex="-1"></canvas>
+    </div>
+
+    <script src="scripts/bootstrap.js"></script>
+  </body>
+</html>
